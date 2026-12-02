@@ -33,15 +33,15 @@ public class TriggerPlate : MonoBehaviour
         {
             if (other.gameObject.name == "RedBox")
             {
-                raycastScript.redBox = true;
+                //raycastScript.redBox = true;
             }
             if (other.gameObject.name == "BlueBox")
             {
-                raycastScript.blueBox = true;
+                //raycastScript.blueBox = true;
             }
             if (other.gameObject.name == "GreenBox")
             {
-                raycastScript.greenBox = true;
+                //raycastScript.greenBox = true;
             }
 
         }
@@ -56,15 +56,15 @@ public class TriggerPlate : MonoBehaviour
         {
             if (other.gameObject.name == "RedBox")
             {
-                raycastScript.redBox = false;
+                //raycastScript.redBox = false;
             }
             if (other.gameObject.name == "BlueBox")
             {
-                raycastScript.blueBox = false;
+                //raycastScript.blueBox = false;
             }
             if (other.gameObject.name == "GreenBox")
             {
-                raycastScript.greenBox = false;
+                //raycastScript.greenBox = false;
             }
 
         }

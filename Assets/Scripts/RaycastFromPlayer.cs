@@ -74,13 +74,13 @@ public class RaycastFromPlayer : MonoBehaviour
 
     void buttonSound()
     {
-        if (doorUnlocked)
-        {
-            audioSource.PlayOneShot(rightBuzzer);
-        }
-        else
-        {
-            audioSource.PlayOneShot(wrongBuzzer);
-        }
+        //if (doorUnlocked)
+        //{
+        //    audioSource.PlayOneShot(rightBuzzer);
+        //}
+        //else
+        //{
+        //    audioSource.PlayOneShot(wrongBuzzer);
+        //}
     }
 }
