@@ -1,44 +1,77 @@
-using System.Collections;
-using System.Collections.Generic;
+
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody))]
 public class PickupObj : MonoBehaviour
 {
-    bool pickUp = false;
-    Rigidbody rb;
-    public Transform destinationObj;
-
-
-
-    // Start is called before the first frame update
-    void Start()
+    // determines what color box this is
+    public enum BoxColor
     {
-        rb = GetComponent<Rigidbody>();
+        Red,
+        Blue,
+        Green
     }
 
-    // Update is called once per frame
-    void Update()
+    public BoxColor boxColor;
+
+    // references for picking up the box
+    public Transform destinationObj;
+
+    private Rigidbody rb;
+    private Collider[] boxColliders;
+
+    public bool IsHeld { get; private set; }
+
+    void Awake()
     {
-        
+        // gets the rigidbody and colliders on the box
+        rb = GetComponent<Rigidbody>();
+        boxColliders = GetComponentsInChildren<Collider>();
     }
 
     public void Pickup()
     {
-        pickUp = !pickUp;
+        // drops the box if we're already holding it
+        if (IsHeld)
+        {
+            Drop();
+            return;
+        }
 
-        if (pickUp)
+        if (destinationObj == null)
+            return;
+
+        IsHeld = true;
+
+        // disables physics while holding the box
+        rb.useGravity = false;
+        rb.isKinematic = true;
+
+        foreach (Collider col in boxColliders)
         {
-            rb.useGravity = false;
-            rb.isKinematic = true;
-            transform.position = destinationObj.position;
-            transform.parent = destinationObj.transform;
+            col.enabled = false;
         }
-        else
-        {
-            rb.useGravity = true;
-            rb.isKinematic = false;
-            transform.parent = null;
-        }
+
+        // moves the box to the pickup position
+        transform.SetParent(destinationObj);
+        transform.localPosition = Vector3.zero;
+        transform.localRotation = Quaternion.identity;
     }
 
+    public void Drop()
+    {
+        // removes the box from the player
+        transform.SetParent(null);
+
+        IsHeld = false;
+
+        // enables physics so the box falls again
+        foreach (Collider col in boxColliders)
+        {
+            col.enabled = true;
+        }
+
+        rb.isKinematic = false;
+        rb.useGravity = true;
+    }
 }

@@ -1,86 +1,122 @@
-using System.Collections;
-using System.Collections.Generic;
-using TMPro;
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using TMPro;
 
 public class RaycastFromPlayer : MonoBehaviour
 {
-    public float raycastDistance = 5.0f;
-    bool holdingItem = false;
-    GameObject heldObj;
+    // settings for picking up objects
+    public float raycastDistance = 5f;
+    public Transform pickupDestination;
 
-    MeshRenderer hitObj;
+    private PickupObj heldObj;
+
+    // references for the pickup UI
     public GameObject messageBox;
-
-    //Extra UI Elements
     public Image pickupHandOpen;
     public Image interactHandOpen;
     public Image pickupHandClosed;
     public TMP_Text pickupPrompt;
     public TMP_Text buttonPrompt;
 
-    //Audio 
-    private AudioSource audioSource;
+    // audio references
     public AudioClip wrongBuzzer;
     public AudioClip rightBuzzer;
 
-
-    //Player Controller
     public FPMovement playerController;
 
-
-
-
-    // Start is called before the first frame update
     void Start()
     {
+        // gets the player movement script
         playerController = GetComponentInParent<FPMovement>();
-        audioSource = GetComponent<AudioSource>();
-        pickupHandClosed.enabled = false;
-        interactHandOpen.enabled = false;
-        pickupHandOpen.enabled = false;
-        pickupPrompt.text = "";
-        buttonPrompt.text = "";
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-
-        Debug.DrawRay(transform.position, transform.forward * raycastDistance, Color.green);
-
-        // Clear the previous highlight and prompt.
-        if (hitObj != null)
-        {
-            //Get rid of hand when not looking at an object
-            pickupPrompt.text = "";
-            pickupHandOpen.enabled = false;
+        if (interactHandOpen != null)
             interactHandOpen.enabled = false;
+
+        if (buttonPrompt != null)
             buttonPrompt.text = "";
 
-            hitObj.materials[1].SetFloat("_Scale", 1.0f);
-            hitObj = null;
-        }
-
-        //pickupPrompt.text = "";
-
-        //// Check what the player is looking at now.
-        RaycastHit hit;
-
-
+        UpdatePrompt("", false, false);
     }
 
-    void buttonSound()
+    void Update()
     {
-        //if (doorUnlocked)
-        //{
-        //    audioSource.PlayOneShot(rightBuzzer);
-        //}
-        //else
-        //{
-        //    audioSource.PlayOneShot(wrongBuzzer);
-        //}
+        // prevents interaction when movement is disabled
+        if (playerController != null &&
+            !playerController.enabled)
+        {
+            UpdatePrompt("", false, false);
+            return;
+        }
+
+        if (Keyboard.current == null)
+            return;
+
+        // allows the player to drop the box they're holding
+        if (heldObj != null)
+        {
+            UpdatePrompt("Press F to Drop", false, true);
+
+            if (Keyboard.current.fKey.wasPressedThisFrame)
+            {
+                heldObj.Drop();
+                heldObj = null;
+            }
+
+            return;
+        }
+
+        UpdatePrompt("", false, false);
+
+        // checks what the player is looking at
+        RaycastHit hit;
+
+        if (Physics.Raycast(
+            transform.position,
+            transform.forward,
+            out hit,
+            raycastDistance,
+            ~0,
+            QueryTriggerInteraction.Ignore))
+        {
+            PickupObj box =
+                hit.collider.GetComponentInParent<PickupObj>();
+
+            // checks if the object can be picked up
+            if (box != null && !box.IsHeld)
+            {
+                UpdatePrompt("Press F to Pick Up", true, false);
+
+                if (Keyboard.current.fKey.wasPressedThisFrame &&
+                    pickupDestination != null)
+                {
+                    // assigns the pickup position to the box
+                    box.destinationObj = pickupDestination;
+
+                    box.Pickup();
+                    heldObj = box;
+                }
+            }
+        }
+
+        // shows the interaction raycast for testing
+        Debug.DrawRay(
+            transform.position,
+            transform.forward * raycastDistance,
+            Color.green);
+    }
+
+    // updates the pickup text and hand icons
+    void UpdatePrompt(string prompt, bool open, bool closed)
+    {
+        if (pickupPrompt != null)
+            pickupPrompt.text = prompt;
+
+        if (pickupHandOpen != null)
+            pickupHandOpen.enabled = open;
+
+        if (pickupHandClosed != null)
+            pickupHandClosed.enabled = closed;
     }
 }

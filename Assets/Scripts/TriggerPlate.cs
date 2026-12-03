@@ -1,72 +1,82 @@
-using System.Collections;
-using System.Collections.Generic;
+
 using UnityEngine;
+using System.Collections.Generic;
 
 public class TriggerPlate : MonoBehaviour
 {
-    public RaycastFromPlayer raycastScript;
-    [SerializeField]
-    string objTag;
+    // determines what color box activates this plate
+    public PickupObj.BoxColor requiredColor;
 
+    // references for the plate animation and sound
     public Animator animator;
-
-    private AudioSource audioSource;
     public AudioClip click;
 
+    private AudioSource audioSource;
+
+    // keeps track of whether the plate is activated
     public bool buttonPressed = false;
 
-    private void Start()
+    private HashSet<Collider> boxesOnPlate =
+        new HashSet<Collider>();
+
+    void Start()
     {
         audioSource = GetComponent<AudioSource>();
     }
 
-
     private void OnTriggerStay(Collider other)
     {
-        if (!buttonPressed)
-        {
-            audioSource.PlayOneShot(click);
-        }
-        buttonPressed = true;
-        animator.SetFloat("UpDown", -1);
-        if (other.gameObject.name == objTag)
-        {
-            if (other.gameObject.name == "RedBox")
-            {
-                //raycastScript.redBox = true;
-            }
-            if (other.gameObject.name == "BlueBox")
-            {
-                //raycastScript.blueBox = true;
-            }
-            if (other.gameObject.name == "GreenBox")
-            {
-                //raycastScript.greenBox = true;
-            }
+        // checks if the object on the plate is a box
+        PickupObj box =
+            other.GetComponentInParent<PickupObj>();
 
+        if (box == null || box.IsHeld)
+            return;
+
+        // checks if the box is the correct color
+        if (box.boxColor == requiredColor)
+        {
+            boxesOnPlate.Add(other);
         }
-        
     }
 
     private void OnTriggerExit(Collider other)
     {
-        buttonPressed = false;
-        animator.SetFloat("UpDown", 2);
-        if (other.gameObject.name == objTag)
+        // removes the box when it leaves the plate
+        boxesOnPlate.Remove(other);
+    }
+
+    void Update()
+    {
+        // removes boxes that were picked up or destroyed
+        boxesOnPlate.RemoveWhere(col =>
+            col == null ||
+            !col.enabled ||
+            !col.gameObject.activeInHierarchy ||
+            col.GetComponentInParent<PickupObj>() == null ||
+            col.GetComponentInParent<PickupObj>().IsHeld);
+
+        // checks if a correct box is still on the plate
+        bool pressed = boxesOnPlate.Count > 0;
+
+        if (pressed != buttonPressed)
         {
-            if (other.gameObject.name == "RedBox")
+            buttonPressed = pressed;
+
+            // plays the sound when the plate is pressed
+            if (buttonPressed &&
+                audioSource != null && click != null)
             {
-                //raycastScript.redBox = false;
-            }
-            if (other.gameObject.name == "BlueBox")
-            {
-                //raycastScript.blueBox = false;
-            }
-            if (other.gameObject.name == "GreenBox")
-            {
-                //raycastScript.greenBox = false;
+                audioSource.PlayOneShot(click);
             }
 
+            // moves the plate up or down
+            if (animator != null)
+            {
+                animator.SetFloat(
+                    "UpDown",
+                    buttonPressed ? -1f : 2f);
+            }
         }
     }
 }

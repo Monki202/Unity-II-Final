@@ -1,5 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
+
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,11 +6,9 @@ public class EnemyHealth : MonoBehaviour
 {
     public Image healthBar;
     public GameObject healthBarObj;
-    public float enemyHealth = 100;
+    public float enemyHealth = 100f;
     public float currentHealth;
 
-
-    // Start is called before the first frame update
     void Start()
     {
         currentHealth = enemyHealth;
@@ -19,21 +16,30 @@ public class EnemyHealth : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        if (currentHealth >= 0)
+        if (currentHealth <= 0)
+            return;
+
+        currentHealth -= damage;
+
+        if (healthBar != null)
         {
-            currentHealth -= damage;
-            healthBar.fillAmount = currentHealth / enemyHealth;
+            healthBar.fillAmount =
+                currentHealth / enemyHealth;
         }
+
         if (currentHealth <= 0)
         {
-            //Enemy Dead
             Dead();
         }
     }
 
     void Dead()
     {
-        Destroy(healthBarObj);
+        if (healthBarObj != null)
+        {
+            Destroy(healthBarObj);
+        }
+
         Destroy(gameObject);
     }
 }
