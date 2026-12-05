@@ -1,5 +1,6 @@
+
 using UnityEngine;
-using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 public class KeypadDoor : MonoBehaviour
 {
@@ -11,13 +12,14 @@ public class KeypadDoor : MonoBehaviour
     [Header("Interaction Settings")]
     public GameObject interactionPrompt;
 
-    private bool playerNearby = false;
     private bool keypadActive = false;
+    private bool completed = false;
 
     private GameObject player;
-    private KeypadDoor currentKeypad;
 
-    private static KeypadDoor nearestKeypad;
+    // keeps track of the nearby keypads
+    private static List<KeypadDoor> nearbyKeypads =
+        new List<KeypadDoor>();
 
     void Start()
     {
@@ -25,51 +27,65 @@ public class KeypadDoor : MonoBehaviour
             interactionPrompt.SetActive(false);
     }
 
-    void Update()
+    // gets the closest available keypad
+    public static KeypadDoor GetNearestKeypad(GameObject player)
     {
-        // Only the closest available keypad responds to E.
-        if (nearestKeypad != this || !playerNearby)
-            return;
+        KeypadDoor nearest = null;
+        float closestDistance = float.MaxValue;
 
-        if (keypadActive)
-            return;
-
-        if (Keyboard.current != null &&
-            Keyboard.current.eKey.wasPressedThisFrame)
+        foreach (KeypadDoor keypad in nearbyKeypads)
         {
-            Interact();
+            if (keypad == null ||
+                !keypad.isActiveAndEnabled ||
+                keypad.completed ||
+                keypad.keypadActive ||
+                keypad.player != player ||
+                keypad.keypadUI == null)
+                continue;
+
+            float distance = Vector3.Distance(
+                player.transform.position,
+                keypad.transform.position);
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                nearest = keypad;
+            }
         }
+
+        return nearest;
     }
 
     private void OnTriggerEnter(Collider other)
     {
+        // checks if the player entered the keypad trigger
         FPMovement movement =
             other.GetComponentInParent<FPMovement>();
 
-        if (movement == null)
+        if (movement == null || completed)
             return;
 
         player = movement.gameObject;
-        playerNearby = true;
 
-        nearestKeypad = this;
+        // adds this keypad to the nearby keypads
+        if (!nearbyKeypads.Contains(this))
+            nearbyKeypads.Add(this);
 
-        if (interactionPrompt != null)
+        if (interactionPrompt != null && !keypadActive)
             interactionPrompt.SetActive(true);
     }
 
     private void OnTriggerExit(Collider other)
     {
+        // checks if the player left the keypad trigger
         FPMovement movement =
             other.GetComponentInParent<FPMovement>();
 
         if (movement == null || movement.gameObject != player)
             return;
 
-        playerNearby = false;
-
-        if (nearestKeypad == this)
-            nearestKeypad = null;
+        nearbyKeypads.Remove(this);
 
         if (interactionPrompt != null)
             interactionPrompt.SetActive(false);
@@ -77,7 +93,9 @@ public class KeypadDoor : MonoBehaviour
 
     public void Interact()
     {
-        if (!playerNearby || keypadActive)
+        // makes sure the keypad can be interacted with
+        if (!nearbyKeypads.Contains(this) ||
+            keypadActive || completed)
             return;
 
         if (keypadUI == null || player == null)
@@ -88,6 +106,7 @@ public class KeypadDoor : MonoBehaviour
         if (interactionPrompt != null)
             interactionPrompt.SetActive(false);
 
+        // opens the keypad ui
         keypadUI.Open(player, password, doorAnimator, this);
     }
 
@@ -95,25 +114,31 @@ public class KeypadDoor : MonoBehaviour
     {
         keypadActive = false;
 
+        // prevents the keypad from being used again
+        // after the correct password is entered
         if (success)
         {
-            // Prevent the same keypad from being used again.
-            enabled = false;
+            completed = true;
+            nearbyKeypads.Remove(this);
 
             if (interactionPrompt != null)
                 interactionPrompt.SetActive(false);
 
+            enabled = false;
             return;
         }
 
-        if (playerNearby && interactionPrompt != null)
+        // shows the prompt again if the player is nearby
+        if (nearbyKeypads.Contains(this) &&
+            interactionPrompt != null)
+        {
             interactionPrompt.SetActive(true);
+        }
     }
 
     private void OnDisable()
     {
-        if (nearestKeypad == this)
-            nearestKeypad = null;
+        nearbyKeypads.Remove(this);
 
         if (interactionPrompt != null)
             interactionPrompt.SetActive(false);
