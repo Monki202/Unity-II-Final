@@ -3,6 +3,10 @@ using UnityEngine;
 
 public class PressurePlateDoor : MonoBehaviour
 {
+
+    //public AudioClip doorOpenSound;
+    //public AudioSource audioSource;
+
     // all the plates needed to open this door
     public TriggerPlate[] requiredPlates;
 
