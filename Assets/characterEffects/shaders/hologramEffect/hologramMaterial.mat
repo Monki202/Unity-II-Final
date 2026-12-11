@@ -49,7 +49,7 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     - _scroll_speed: 0.01
-    - _texture_scroll_opacity: 0.22
+    - _texture_scroll_opacity: 0.02
     m_Colors:
     - _base_color: {r: 0.8947115, g: 0, b: 21.361256, a: 1}
     - _fresnel_color: {r: 0, g: 0.008225588, b: 0.32156864, a: 1}

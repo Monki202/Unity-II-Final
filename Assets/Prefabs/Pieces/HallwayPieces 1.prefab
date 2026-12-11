@@ -182,6 +182,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CeilingLight (13)
       objectReference: {fileID: 0}
+    - target: {fileID: 8885741679750216481, guid: 4ce5ca7ce7abf5c43bdbe7d674811e28, type: 3}
+      propertyPath: m_SpotAngle
+      value: 147.86957
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -255,6 +259,10 @@ PrefabInstance:
     - target: {fileID: 5764223448319238298, guid: 4ce5ca7ce7abf5c43bdbe7d674811e28, type: 3}
       propertyPath: m_Name
       value: CeilingLight (14)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8885741679750216481, guid: 4ce5ca7ce7abf5c43bdbe7d674811e28, type: 3}
+      propertyPath: m_SpotAngle
+      value: 147.86957
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -330,6 +338,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CeilingLight (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 8885741679750216481, guid: 4ce5ca7ce7abf5c43bdbe7d674811e28, type: 3}
+      propertyPath: m_SpotAngle
+      value: 147.86957
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -404,6 +416,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: CeilingLight (12)
       objectReference: {fileID: 0}
+    - target: {fileID: 8338028929847298864, guid: 4ce5ca7ce7abf5c43bdbe7d674811e28, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -3.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 8885741679750216481, guid: 4ce5ca7ce7abf5c43bdbe7d674811e28, type: 3}
+      propertyPath: m_SpotAngle
+      value: 147.86957
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -477,6 +497,10 @@ PrefabInstance:
     - target: {fileID: 5764223448319238298, guid: 4ce5ca7ce7abf5c43bdbe7d674811e28, type: 3}
       propertyPath: m_Name
       value: CeilingLight (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8885741679750216481, guid: 4ce5ca7ce7abf5c43bdbe7d674811e28, type: 3}
+      propertyPath: m_SpotAngle
+      value: 147.86957
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
