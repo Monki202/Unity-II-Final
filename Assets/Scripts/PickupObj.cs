@@ -14,6 +14,9 @@ public class PickupObj : MonoBehaviour
 
     public BoxColor boxColor;
 
+    // name shown when holding the object
+    public string itemDisplayName;
+
     // references for picking up the box
     public Transform destinationObj;
 
@@ -21,6 +24,17 @@ public class PickupObj : MonoBehaviour
     private Collider[] boxColliders;
 
     public bool IsHeld { get; private set; }
+
+    // gets the name of the object being held
+    public string GetDisplayName()
+    {
+        if (!string.IsNullOrWhiteSpace(itemDisplayName))
+        {
+            return itemDisplayName;
+        }
+
+        return boxColor.ToString() + " Box";
+    }
 
     void Awake()
     {

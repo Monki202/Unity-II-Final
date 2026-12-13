@@ -1,22 +1,52 @@
-using System.Collections;
-using System.Collections.Generic;
+
 using UnityEngine;
 
 public class HealthFollow : MonoBehaviour
 {
     public GameObject enemy;
     public Transform player;
-    Vector3 offset;
-    // Start is called before the first frame update
+
+    private Vector3 offset;
+
     void Start()
     {
-        offset = transform.position - enemy.transform.position;
+        // gets the parent enemy if one isn't assigned
+        if (enemy == null && transform.parent != null)
+        {
+            enemy = transform.parent.gameObject;
+        }
+
+        // gets the player camera if one isn't assigned
+        if (player == null && Camera.main != null)
+        {
+            player = Camera.main.transform;
+        }
+
+        // saves the position of the health bar
+        if (enemy != null)
+        {
+            offset = transform.position -
+                enemy.transform.position;
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    void LateUpdate()
     {
-        transform.LookAt(player);
-        transform.position = enemy.transform.position + offset;
+        // removes the health bar if the enemy is gone
+        if (enemy == null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        // keeps the health bar above the enemy
+        transform.position =
+            enemy.transform.position + offset;
+
+        // makes the health bar face the player camera
+        if (player != null)
+        {
+            transform.rotation = player.rotation;
+        }
     }
 }

@@ -222,21 +222,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6708579175817168913, guid: e6b098fefefb7f84e90a719f376cf7e5, type: 3}
-      propertyPath: m_Mesh
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 8019790458823007887, guid: e6b098fefefb7f84e90a719f376cf7e5, type: 3}
-      propertyPath: m_Mesh
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 8019790458823007887, guid: e6b098fefefb7f84e90a719f376cf7e5, type: 3}
       propertyPath: m_VersionIndex
-      value: 2660
-      objectReference: {fileID: 0}
-    - target: {fileID: 8238038511983312883, guid: e6b098fefefb7f84e90a719f376cf7e5, type: 3}
-      propertyPath: m_Mesh
-      value: 
+      value: 2678
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -273,7 +261,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5606225223574035466, guid: e7b7767663c0478458fcfa468d5d608c, type: 3}
       propertyPath: m_VersionIndex
-      value: 2657
+      value: 2675
       objectReference: {fileID: 0}
     - target: {fileID: 8537832382336916472, guid: e7b7767663c0478458fcfa468d5d608c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -350,7 +338,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 422170195849743841, guid: d22eb70d160c7174184de179cf77ebe8, type: 3}
       propertyPath: m_VersionIndex
-      value: 2865
+      value: 2877
       objectReference: {fileID: 0}
     - target: {fileID: 1766451810369681412, guid: d22eb70d160c7174184de179cf77ebe8, type: 3}
       propertyPath: m_Name
@@ -370,7 +358,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4559528898779515401, guid: d22eb70d160c7174184de179cf77ebe8, type: 3}
       propertyPath: m_VersionIndex
-      value: 2865
+      value: 2877
+      objectReference: {fileID: 0}
+    - target: {fileID: 5617178600084886386, guid: d22eb70d160c7174184de179cf77ebe8, type: 3}
+      propertyPath: itemDisplayName
+      value: Green Box
       objectReference: {fileID: 0}
     - target: {fileID: 8689292208500841828, guid: d22eb70d160c7174184de179cf77ebe8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -475,20 +467,8 @@ PrefabInstance:
       value: GreenPlate
       objectReference: {fileID: 0}
     - target: {fileID: 4952380000583420580, guid: ffa12e02318138c4c94289fa2907b260, type: 3}
-      propertyPath: m_Mesh
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 4952380000583420580, guid: ffa12e02318138c4c94289fa2907b260, type: 3}
       propertyPath: m_VersionIndex
-      value: 2660
-      objectReference: {fileID: 0}
-    - target: {fileID: 6054580680906189766, guid: ffa12e02318138c4c94289fa2907b260, type: 3}
-      propertyPath: m_Mesh
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 8855245677485194892, guid: ffa12e02318138c4c94289fa2907b260, type: 3}
-      propertyPath: m_Mesh
-      value: 
+      value: 2678
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -559,6 +539,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6540179328935643630, guid: e4d288c8072f0004988dbfaec0de2d72, type: 3}
+      propertyPath: itemDisplayName
+      value: Blue Box
+      objectReference: {fileID: 0}
     - target: {fileID: 8789095151739719602, guid: e4d288c8072f0004988dbfaec0de2d72, type: 3}
       propertyPath: m_Name
       value: BlueBox
@@ -584,6 +568,10 @@ PrefabInstance:
     - target: {fileID: 3157416144921172886, guid: 23c2d18ca28668d4abdddf6cc755f766, type: 3}
       propertyPath: m_Name
       value: RedBox
+      objectReference: {fileID: 0}
+    - target: {fileID: 3836112052666077383, guid: 23c2d18ca28668d4abdddf6cc755f766, type: 3}
+      propertyPath: itemDisplayName
+      value: Red Box
       objectReference: {fileID: 0}
     - target: {fileID: 7866074729456255779, guid: 23c2d18ca28668d4abdddf6cc755f766, type: 3}
       propertyPath: m_LocalPosition.x

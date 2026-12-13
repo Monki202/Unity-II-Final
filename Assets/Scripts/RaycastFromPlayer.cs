@@ -20,6 +20,11 @@ public class RaycastFromPlayer : MonoBehaviour
     public TMP_Text pickupPrompt;
     public TMP_Text buttonPrompt;
 
+    // references for the held item indicator
+    [Header("Held Item Indicator")]
+    public GameObject heldItemPanel;
+    public TMP_Text heldItemText;
+
     // audio references
     public AudioClip wrongBuzzer;
     public AudioClip rightBuzzer;
@@ -36,10 +41,14 @@ public class RaycastFromPlayer : MonoBehaviour
         }
 
         UpdatePrompt("", false, false);
+        UpdateHeldItemUI();
     }
 
     void Update()
     {
+        // updates the item currently being held
+        UpdateHeldItemUI();
+
         // prevents interaction when the player is using a keypad
         if (playerController == null ||
             !playerController.enabled)
@@ -83,6 +92,7 @@ public class RaycastFromPlayer : MonoBehaviour
                 heldObj.Drop();
                 heldObj = null;
 
+                UpdateHeldItemUI();
                 UpdatePrompt("", false, false);
             }
 
@@ -119,6 +129,8 @@ public class RaycastFromPlayer : MonoBehaviour
 
                     box.Pickup();
                     heldObj = box;
+
+                    UpdateHeldItemUI();
                 }
             }
         }
@@ -141,5 +153,30 @@ public class RaycastFromPlayer : MonoBehaviour
 
         if (pickupHandClosed != null)
             pickupHandClosed.enabled = closed;
+    }
+
+    // shows what object the player is currently holding
+    void UpdateHeldItemUI()
+    {
+        if (heldObj != null && !heldObj.IsHeld)
+        {
+            heldObj = null;
+        }
+
+        bool isHolding = heldObj != null;
+
+        // shows or hides the indicator
+        if (heldItemPanel != null)
+        {
+            heldItemPanel.SetActive(isHolding);
+        }
+
+        // updates the name of the held object
+        if (heldItemText != null)
+        {
+            heldItemText.text = isHolding
+                ? "Holding: " + heldObj.GetDisplayName()
+                : "";
+        }
     }
 }

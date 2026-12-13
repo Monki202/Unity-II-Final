@@ -2,13 +2,12 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using System.Collections.Generic;
 
 public class WeaponScript : MonoBehaviour
 {
     // basic melee weapon settings
     public float weaponDamage = 10f;
-    public float weaponRange = 2f;
-    public float hitRadius = 0.4f;
     public float attackCooldown = 0.6f;
 
     // settings for the weapon swing
@@ -16,15 +15,26 @@ public class WeaponScript : MonoBehaviour
     public float swingSpeed = 600f;
     public float returnSpeed = 400f;
 
-    // references for the camera and attack sound
-    public Camera fpCamera;
-    public AudioClip attackSound;
+    [Header("Hit Detection")]
+    public Transform mopHead;
+    public float hitRadius = 0.75f;
     public LayerMask hitLayer = ~0;
+
+    [Header("Debug Settings")]
+    public bool showDebugMessages = true;
+
+    // reference for the attack sound
+    public AudioClip attackSound;
 
     private AudioSource audioSource;
     private Quaternion originalRotation;
     private float nextAttack = 0f;
     private bool isAttacking = false;
+
+    // keeps track of what we hit during each swing
+    private HashSet<EnemyHealth> enemiesHit = new();
+    private HashSet<ClickableObject> objectsHit = new();
+    private HashSet<Collider> detectedColliders = new();
 
     private void Start()
     {
@@ -34,10 +44,9 @@ public class WeaponScript : MonoBehaviour
         // saves the original rotation of the weapon
         originalRotation = transform.localRotation;
 
-        // gets the main camera if one isn't assigned
-        if (fpCamera == null)
+        if (mopHead == null)
         {
-            fpCamera = Camera.main;
+            Debug.LogWarning("MopHead has not been assigned!");
         }
     }
 
@@ -53,41 +62,61 @@ public class WeaponScript : MonoBehaviour
 
         nextAttack = Time.time + attackCooldown;
 
-        // starts the weapon swing
         StartCoroutine(SwingAttack());
     }
 
-    private void Attack()
+    private void Attack(Vector3 previousPosition)
     {
-        // makes sure we have a camera assigned
-        if (fpCamera == null)
+        // makes sure the mophead is assigned
+        if (mopHead == null)
             return;
 
-        RaycastHit hit;
-
-        // checks for objects within the melee attack range
-        if (Physics.SphereCast(
-            fpCamera.transform.position,
+        // checks everything the mophead passes through
+        Collider[] hits = Physics.OverlapCapsule(
+            previousPosition,
+            mopHead.position,
             hitRadius,
-            fpCamera.transform.forward,
-            out hit,
-            weaponRange,
             hitLayer,
-            QueryTriggerInteraction.Ignore))
+            QueryTriggerInteraction.Ignore);
+
+        foreach (Collider hit in hits)
         {
-            // tells us what the player hit
-            Debug.Log("Weapon hit: " + hit.collider.name);
+            // tells us what the mophead is detecting
+            if (showDebugMessages && detectedColliders.Add(hit))
+            {
+                Debug.Log("Mop detected: " + hit.gameObject.name);
+            }
 
-            // checks if the object we hit is an enemy
+            // checks if the mophead hit an enemy
             EnemyHealth enemy =
-                hit.collider.GetComponentInParent<EnemyHealth>();
+                hit.GetComponentInParent<EnemyHealth>();
 
-            // if we hit an enemy, deal damage to it
-            if (enemy != null)
+            // only damages each enemy once per swing
+            if (enemy != null && enemiesHit.Add(enemy))
             {
                 enemy.TakeDamage(weaponDamage);
 
-                Debug.Log("Enemy damaged: " + weaponDamage);
+                if (showDebugMessages)
+                {
+                    Debug.Log("Enemy damaged: " + weaponDamage);
+                }
+            }
+
+            // checks if the mophead hit a destructible object
+            ClickableObject destructible =
+                hit.GetComponentInParent<ClickableObject>();
+
+            // only damages each object once per swing
+            if (destructible != null &&
+                objectsHit.Add(destructible))
+            {
+                destructible.RegisterClick();
+
+                if (showDebugMessages)
+                {
+                    Debug.Log("Destructible object damaged: "
+                        + destructible.gameObject.name);
+                }
             }
         }
     }
@@ -96,6 +125,16 @@ public class WeaponScript : MonoBehaviour
     {
         // prevents another attack while swinging
         isAttacking = true;
+
+        // clears everything hit from the previous swing
+        enemiesHit.Clear();
+        objectsHit.Clear();
+        detectedColliders.Clear();
+
+        if (showDebugMessages)
+        {
+            Debug.Log("Mop swing started");
+        }
 
         // determines how far the weapon swings
         Quaternion swingRotation =
@@ -108,33 +147,24 @@ public class WeaponScript : MonoBehaviour
             audioSource.PlayOneShot(attackSound);
         }
 
-        bool hasHit = false;
-
         // swings the weapon across the screen
         while (Quaternion.Angle(
             transform.localRotation, swingRotation) > 0.1f)
         {
+            // saves where the mophead was before moving
+            Vector3 previousPosition = mopHead != null
+                ? mopHead.position
+                : transform.position;
+
             transform.localRotation = Quaternion.RotateTowards(
                 transform.localRotation,
                 swingRotation,
                 swingSpeed * Time.deltaTime);
 
-            // checks for an enemy halfway through the swing
-            if (!hasHit && Quaternion.Angle(
-                originalRotation,
-                transform.localRotation) >= swingAngle / 2f)
-            {
-                Attack();
-                hasHit = true;
-            }
+            // checks for anything the mophead hits
+            Attack(previousPosition);
 
             yield return null;
-        }
-
-        // makes sure the attack registers
-        if (!hasHit)
-        {
-            Attack();
         }
 
         // moves the weapon back to its original rotation
@@ -152,5 +182,20 @@ public class WeaponScript : MonoBehaviour
         // resets the weapon so the player can attack again
         transform.localRotation = originalRotation;
         isAttacking = false;
+
+        if (showDebugMessages)
+        {
+            Debug.Log("Mop swing finished");
+        }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        // shows the hit detection area in the scene view
+        if (mopHead != null)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(mopHead.position, hitRadius);
+        }
     }
 }
