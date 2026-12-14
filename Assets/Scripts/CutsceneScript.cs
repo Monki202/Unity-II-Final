@@ -14,8 +14,10 @@ public class CutsceneTrigger : MonoBehaviour
     public int triggerCount = 1;
     public float cutsceneDurationTime = 5f;
     public int currentTriggerCount = 0;
-    public GameObject[] objectsToTrigger;
-    public GameObject[] objectsToDisable;
+    public GameObject[] objectsToEnableBefore;
+    public GameObject[] objectsToDisableBefore;
+    public GameObject[] objectsToEnableAfter;
+    public GameObject[] objectsToDisableAfter;
     public Animator cutsceneAnimator;
 
     private bool isPlayingCutscene = false;
@@ -35,7 +37,11 @@ public class CutsceneTrigger : MonoBehaviour
     {
         if(isPlayingCutscene == false && currentTriggerCount < triggerCount)
         {
-            foreach (GameObject obj in objectsToDisable)
+            foreach (GameObject obj in objectsToEnableBefore)
+            {
+                obj.SetActive(true);
+            }
+            foreach (GameObject obj in objectsToDisableBefore)
             {
                 obj.SetActive(false);
             }
@@ -70,9 +76,13 @@ public class CutsceneTrigger : MonoBehaviour
         isPlayingCutscene = false;
         cutsceneAnimator.SetBool("isPlaying", false);
 
-        foreach (GameObject obj in objectsToTrigger)
+        foreach (GameObject obj in objectsToEnableAfter)
         {
             obj.SetActive(true);
+        }
+        foreach (GameObject obj in objectsToDisableAfter)
+        {
+            obj.SetActive(false);
         }
     }
 }

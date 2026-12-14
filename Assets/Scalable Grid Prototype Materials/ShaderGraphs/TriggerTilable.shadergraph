@@ -3351,8 +3351,8 @@
     "m_ObjectId": "5beab7618eb84042bac51422425ff7c4",
     "m_Title": "etting Scaled Object Position Coordinates",
     "m_Position": {
-        "x": -4066.0,
-        "y": 1564.0
+        "x": -4065.999755859375,
+        "y": 1563.9998779296875
     }
 }
 
@@ -5228,8 +5228,8 @@
     "m_ObjectId": "9e16321dfd2a4a2da055e46f00ab14a8",
     "m_Title": "Inverting UVs depending on objects side to improve mapping",
     "m_Position": {
-        "x": -3938.0,
-        "y": 473.00006103515627
+        "x": -3937.999755859375,
+        "y": 472.9999694824219
     }
 }
 
