@@ -9392,7 +9392,7 @@ Transform:
   m_GameObject: {fileID: 198883045}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -58.95564, y: 24.67758, z: -37.5}
+  m_LocalPosition: {x: -58.95564, y: 24.67758, z: 1061}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -48281,15 +48281,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3761980517549449909, guid: b3d9a258bbb583642a9b6991e8369c2d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 41.1
+      value: 41.2
       objectReference: {fileID: 0}
     - target: {fileID: 3761980517549449909, guid: b3d9a258bbb583642a9b6991e8369c2d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.37
+      value: 4.188
       objectReference: {fileID: 0}
     - target: {fileID: 3761980517549449909, guid: b3d9a258bbb583642a9b6991e8369c2d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -12.1
+      value: -9.754
       objectReference: {fileID: 0}
     - target: {fileID: 3761980517549449909, guid: b3d9a258bbb583642a9b6991e8369c2d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -48318,14 +48318,6 @@ PrefabInstance:
     - target: {fileID: 3761980517549449909, guid: b3d9a258bbb583642a9b6991e8369c2d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4649119767981372842, guid: b3d9a258bbb583642a9b6991e8369c2d, type: 3}
-      propertyPath: speed
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4649119767981372842, guid: b3d9a258bbb583642a9b6991e8369c2d, type: 3}
-      propertyPath: sprintSpeed
-      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -116275,7 +116267,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0208bc36761515e46b360f12183c8800, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelTimer
-  levelDuration: 600
+  levelDuration: 10
   timerText: {fileID: 1350660351}
   onTimerEnd:
     m_PersistentCalls:

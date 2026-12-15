@@ -36041,6 +36041,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Modular_Set_1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d9e9c32f9683c1d4fb0e309e3a4b0dfd, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1292183333593419685, guid: d9e9c32f9683c1d4fb0e309e3a4b0dfd, type: 3}
       propertyPath: m_Name
       value: WallNoline
