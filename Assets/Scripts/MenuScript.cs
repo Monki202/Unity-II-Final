@@ -3,29 +3,36 @@ using UnityEngine.SceneManagement;
 
 public class MenuScript : MonoBehaviour
 {
-    public void StartGame() 
+    // unlocks the mouse for the menu
+    private void Start()
     {
-        SceneManager.LoadScene(1);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        Time.timeScale = 1f;
     }
 
+    // loads the starting scene
+    public void StartGame()
+    {
+        SceneManager.LoadScene("StartingScene");
+    }
+
+    // exits the game
     public void ExitGame()
     {
         Debug.Log("Exiting Game");
         Application.Quit();
     }
 
+    // returns to the main menu
     public void MainMenu()
     {
-        SceneManager.LoadScene(0);
+        SceneManager.LoadScene("MainMenu");
     }
 
+    // loads the credits scene
     public void Credits()
     {
-        SceneManager.LoadScene(3);
-    }
-
-    public void Instructions()
-    {
-        SceneManager.LoadScene(4);
+        SceneManager.LoadScene("Credits");
     }
 }
