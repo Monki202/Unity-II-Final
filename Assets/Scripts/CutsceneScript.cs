@@ -47,8 +47,7 @@ public class CutsceneTrigger : MonoBehaviour
             }
             isPlayingCutscene = true;
             currentTriggerCount++;
-            playerCamera.enabled = false;
-            cutSceneCamera.enabled = true;
+            SetActiveCamera(cutSceneCamera, playerCamera);
             cutsceneAnimator.SetTrigger("PlayCutscene");
             cutsceneAnimator.SetBool("isPlaying", true);
             StartCoroutine(CutsceneDuration());
@@ -71,8 +70,7 @@ public class CutsceneTrigger : MonoBehaviour
     public void EndCutscene()
     {
         movement.enabled = true;
-        playerCamera.enabled = true;
-        cutSceneCamera.enabled = false;
+        SetActiveCamera(playerCamera, cutSceneCamera);
         isPlayingCutscene = false;
         cutsceneAnimator.SetBool("isPlaying", false);
 
@@ -83,6 +81,23 @@ public class CutsceneTrigger : MonoBehaviour
         foreach (GameObject obj in objectsToDisableAfter)
         {
             obj.SetActive(false);
+        }
+    }
+
+    private void SetActiveCamera(Camera enableCam, Camera disableCam)
+    {
+        if (disableCam != null)
+        {
+            disableCam.enabled = false;
+            var oldListener = disableCam.GetComponent<AudioListener>();
+            if (oldListener != null) oldListener.enabled = false;
+        }
+
+        if (enableCam != null)
+        {
+            enableCam.enabled = true;
+            var newListener = enableCam.GetComponent<AudioListener>();
+            if (newListener != null) newListener.enabled = true;
         }
     }
 }

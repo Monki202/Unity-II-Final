@@ -32,14 +32,6 @@ public class PatrolEnemy : MonoBehaviour
     public float runSpeed = 20f;
     public float walkSpeed = 4f;
 
-    AudioSource audioSource;
-    public AudioSource audioSource2;
-    public AudioClip gaspSound;
-    bool hasGasped;
-
-    public ParticleSystem sparksLow;
-    public ParticleSystem sparksHigh;
-
     public NavMeshSurface meshSurface;
 
 
@@ -47,7 +39,6 @@ public class PatrolEnemy : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        audioSource = GetComponent<AudioSource>();
         agent = GetComponent<NavMeshAgent>();
         attackLayer = anim.GetLayerIndex("Attack");
         patrolling = true;
@@ -67,13 +58,6 @@ public class PatrolEnemy : MonoBehaviour
                 {
                     if(seesPlayer == false)
                     {
-                        if(hasGasped == false)
-                        {
-                            StartCoroutine(HasGasped());
-                            hasGasped = true;
-                        }
-                        StartCoroutine(PlayerSpotted());
-                        seesPlayer = true;
                     }
                     //enemy sees player
                     lastPosition = target.position;
@@ -120,9 +104,6 @@ public class PatrolEnemy : MonoBehaviour
         //Code for when enemy sees target
         if (CanSeePlayer())
         {
-            sparksLow.Stop();
-            sparksHigh.Play();
-            audioSource.volume = 1.0f;
             agent.SetDestination(target.transform.position);
             patrolling = false;
             // Use player distance, not a path that may still be recalculating.
@@ -149,9 +130,6 @@ public class PatrolEnemy : MonoBehaviour
         }
         else
         {
-            sparksLow.Play();
-            sparksHigh.Stop();
-            audioSource.volume = 0f;
             if (!patrolling)
             {
                 anim.SetBool("Attack", false);
@@ -237,24 +215,6 @@ public class PatrolEnemy : MonoBehaviour
         arrived = false;
         agent.destination = waypoints[destination].position;
         destination = (destination + 1) % waypoints.Length;
-    }
-
-    IEnumerator PlayerSpotted()
-    {
-        meshSurface.enabled = false;
-        //agent.enabled = false;
-        anim.SetBool("Spotted", true);
-        yield return new WaitForSeconds(0.708f);
-        anim.SetBool("Spotted", false);
-        meshSurface.enabled = true;
-        //agent.enabled = true;
-    }
-
-    IEnumerator HasGasped()
-    {
-        audioSource2.PlayOneShot(gaspSound, 1.0f);
-        yield return new WaitForSeconds(1.0f);
-        hasGasped = false;
     }
 
 } 

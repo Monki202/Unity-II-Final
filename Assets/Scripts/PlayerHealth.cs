@@ -13,13 +13,10 @@ public class PlayerHealth : MonoBehaviour
     public float currentHealth;
     PlayerInput playerInput;
 
-    AudioSource audioSource;
-    public AudioClip catchSound;
     // Start is called before the first frame update
     void Start()
     {
         playerInput = GetComponent<PlayerInput>();
-        audioSource = GetComponent<AudioSource>();
         currentHealth = playerHealth;
     }
 
@@ -38,7 +35,6 @@ public class PlayerHealth : MonoBehaviour
     IEnumerator Death()
     {
         playerInput.enabled = false;
-        audioSource.PlayOneShot(catchSound);
         yield return new WaitForSeconds(1.4f);
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
