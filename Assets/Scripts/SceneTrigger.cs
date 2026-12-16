@@ -4,7 +4,6 @@ using UnityEngine.SceneManagement;
 
 public class SceneTrigger : MonoBehaviour
 {
-    public SceneAsset sceneToLoad;
     private void OnTriggerEnter(Collider other)
     {
         if(other.CompareTag("Player"))
@@ -15,6 +14,6 @@ public class SceneTrigger : MonoBehaviour
 
     public void LoadScene()
     {
-        SceneManager.LoadScene(sceneToLoad.name);
+        SceneManager.LoadScene("MainScene");
     }
 }

@@ -125,6 +125,8 @@ GameObject:
   - component: {fileID: 7427493589562858299}
   - component: {fileID: 38940106487360461}
   - component: {fileID: 8596143812577150417}
+  - component: {fileID: 2668612546176369458}
+  - component: {fileID: 8654916055158025235}
   m_Layer: 7
   m_Name: Meteor
   m_TagString: Untagged
@@ -229,6 +231,119 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2668612546176369458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3900756663769146042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa0123505e471884fbf9766897985660, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MeteorMovement
+  levelTimer: {fileID: 0}
+  impactPoint: {fileID: 0}
+  rotateMeteor: 0
+  rotationSpeed: {x: 5, y: 10, z: 5}
+--- !u!82 &8654916055158025235
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3900756663769146042}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: ea52a203f772df64581e7ca949ea2c44, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 0
+  MinDistance: 3125
+  MaxDistance: 4002.6
+  Pan2D: 0
+  rolloffMode: 1
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.5
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &22668507437178571
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -297,6 +412,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Meteor
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 53ec241c6540bde40acf5ec7c4f468eb, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -359,15 +478,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5a16c70caf6eadf4d85f74a1f6ac4924, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.016
+      value: -0.01659582
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5a16c70caf6eadf4d85f74a1f6ac4924, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.006
+      value: 0.017511712
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5a16c70caf6eadf4d85f74a1f6ac4924, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.876
+      value: -0.8882652
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5a16c70caf6eadf4d85f74a1f6ac4924, type: 3}
       propertyPath: m_LocalRotation.w
@@ -404,6 +523,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 5a16c70caf6eadf4d85f74a1f6ac4924, type: 3}
       propertyPath: m_Name
       value: MeteorFlame (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5a16c70caf6eadf4d85f74a1f6ac4924, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -482,6 +605,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 5a16c70caf6eadf4d85f74a1f6ac4924, type: 3}
       propertyPath: m_Name
       value: MeteorFlame
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5a16c70caf6eadf4d85f74a1f6ac4924, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
