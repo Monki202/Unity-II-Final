@@ -12,6 +12,7 @@ public class PlayerHealth : MonoBehaviour
     public float playerHealth = 100;
     public float currentHealth;
     PlayerInput playerInput;
+    public GameEndManager gameEndManager;
 
     // Start is called before the first frame update
     void Start()
@@ -36,6 +37,6 @@ public class PlayerHealth : MonoBehaviour
     {
         playerInput.enabled = false;
         yield return new WaitForSeconds(1.4f);
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        gameEndManager.GameOver();
     }
 }

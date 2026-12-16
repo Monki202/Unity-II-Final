@@ -14,7 +14,7 @@ Material:
   m_ValidKeywords: []
   m_InvalidKeywords: []
   m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
+  m_EnableInstancingVariants: 1
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
@@ -49,7 +49,7 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     - _scroll_speed: 0.01
-    - _texture_scroll_opacity: 0.02
+    - _texture_scroll_opacity: 0.04
     m_Colors:
     - _base_color: {r: 0.8947115, g: 0, b: 21.361256, a: 1}
     - _fresnel_color: {r: 0, g: 0.008225588, b: 0.32156864, a: 1}

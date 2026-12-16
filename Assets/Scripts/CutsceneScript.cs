@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 using System.Collections;
 using JetBrains.Annotations;
+using UnityEngine.Events;
 
 public class CutsceneTrigger : MonoBehaviour
 {
@@ -19,6 +20,8 @@ public class CutsceneTrigger : MonoBehaviour
     public GameObject[] objectsToEnableAfter;
     public GameObject[] objectsToDisableAfter;
     public Animator cutsceneAnimator;
+    public UnityEvent onCutsceneStart;
+    public UnityEvent onCutsceneEnd;
 
     private bool isPlayingCutscene = false;
 
@@ -37,6 +40,7 @@ public class CutsceneTrigger : MonoBehaviour
     {
         if(isPlayingCutscene == false && currentTriggerCount < triggerCount)
         {
+            onCutsceneStart?.Invoke();
             foreach (GameObject obj in objectsToEnableBefore)
             {
                 obj.SetActive(true);
@@ -69,6 +73,7 @@ public class CutsceneTrigger : MonoBehaviour
 
     public void EndCutscene()
     {
+        onCutsceneEnd?.Invoke();
         movement.enabled = true;
         SetActiveCamera(playerCamera, cutSceneCamera);
         isPlayingCutscene = false;

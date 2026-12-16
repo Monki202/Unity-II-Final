@@ -246,6 +246,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 328396442547548763}
     m_Modifications:
+    - target: {fileID: 1295857373284111945, guid: 39818f57907e43d489b7fe83736d2f0e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.317
+      objectReference: {fileID: 0}
+    - target: {fileID: 1923071979718167795, guid: 39818f57907e43d489b7fe83736d2f0e, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4145669127541465451, guid: 39818f57907e43d489b7fe83736d2f0e, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.01
@@ -306,6 +314,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GreenPlateFinal
       objectReference: {fileID: 0}
+    - target: {fileID: 7912697990966752946, guid: 39818f57907e43d489b7fe83736d2f0e, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -338,6 +350,10 @@ PrefabInstance:
     - target: {fileID: 5481615458409905273, guid: a3c5fd7c5ead6a1458470f8967b51336, type: 3}
       propertyPath: m_Name
       value: CrateGreen
+      objectReference: {fileID: 0}
+    - target: {fileID: 5481615458409905273, guid: a3c5fd7c5ead6a1458470f8967b51336, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 7154282474934463885, guid: a3c5fd7c5ead6a1458470f8967b51336, type: 3}
       propertyPath: m_LocalScale.x
@@ -465,6 +481,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3781097913526678494, guid: 23dd3ca1f2c9f6c41974b0d2ab9fd51b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.31700003
+      objectReference: {fileID: 0}
+    - target: {fileID: 4102634199443250433, guid: 23dd3ca1f2c9f6c41974b0d2ab9fd51b, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4553975025887750500, guid: 23dd3ca1f2c9f6c41974b0d2ab9fd51b, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6105168118012687262, guid: 23dd3ca1f2c9f6c41974b0d2ab9fd51b, type: 3}
       propertyPath: m_VersionIndex
       value: 2675
@@ -567,6 +595,10 @@ PrefabInstance:
     - target: {fileID: 1104007219970444360, guid: 4ff5e58638b7f7142a3c08f34aae6647, type: 3}
       propertyPath: m_Name
       value: CrateBlue
+      objectReference: {fileID: 0}
+    - target: {fileID: 1104007219970444360, guid: 4ff5e58638b7f7142a3c08f34aae6647, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1604063129963494411, guid: 4ff5e58638b7f7142a3c08f34aae6647, type: 3}
       propertyPath: m_LocalScale.x
@@ -778,9 +810,21 @@ PrefabInstance:
       propertyPath: m_VersionIndex
       value: 2675
       objectReference: {fileID: 0}
+    - target: {fileID: 3028257634992449673, guid: 4dcc5d4a157299748896f18c3715dddd, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6710523166296218254, guid: 4dcc5d4a157299748896f18c3715dddd, type: 3}
       propertyPath: m_Name
       value: BluePlateFinal
+      objectReference: {fileID: 0}
+    - target: {fileID: 7191366591796779684, guid: 4dcc5d4a157299748896f18c3715dddd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.31700003
+      objectReference: {fileID: 0}
+    - target: {fileID: 7532003731434946590, guid: 4dcc5d4a157299748896f18c3715dddd, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 7618045004916665147, guid: 4dcc5d4a157299748896f18c3715dddd, type: 3}
       propertyPath: m_LocalScale.x
@@ -928,6 +972,10 @@ PrefabInstance:
     - target: {fileID: 810156144218032043, guid: f712263da7670674995fd41eba1e48cf, type: 3}
       propertyPath: m_Name
       value: CrateRed
+      objectReference: {fileID: 0}
+    - target: {fileID: 810156144218032043, guid: f712263da7670674995fd41eba1e48cf, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6583961247502225738, guid: f712263da7670674995fd41eba1e48cf, type: 3}
       propertyPath: m_LocalScale.x

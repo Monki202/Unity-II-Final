@@ -107,7 +107,7 @@ GameObject:
   - component: {fileID: 1075776401526790550}
   - component: {fileID: 6066519334963279383}
   - component: {fileID: 2228551312010334718}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: StaircaseLong
   m_TagString: Untagged
   m_Icon: {fileID: 0}

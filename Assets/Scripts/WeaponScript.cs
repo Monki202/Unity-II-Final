@@ -9,6 +9,7 @@ public class WeaponScript : MonoBehaviour
     // basic melee weapon settings
     public float weaponDamage = 10f;
     public float attackCooldown = 0.6f;
+    public ParticleSystem muzzleFlash;
 
     // settings for the weapon swing
     public float swingAngle = 100f;
@@ -130,6 +131,8 @@ public class WeaponScript : MonoBehaviour
         enemiesHit.Clear();
         objectsHit.Clear();
         detectedColliders.Clear();
+
+        muzzleFlash?.Play();
 
         if (showDebugMessages)
         {

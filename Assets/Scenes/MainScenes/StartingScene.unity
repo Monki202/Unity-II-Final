@@ -3254,6 +3254,11 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 7003376607684400882, guid: b3d9a258bbb583642a9b6991e8369c2d, type: 3}
   m_PrefabInstance: {fileID: 135108598}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &135108600 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8158989465620325150, guid: b3d9a258bbb583642a9b6991e8369c2d, type: 3}
+  m_PrefabInstance: {fileID: 135108598}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &150600617
 GameObject:
   m_ObjectHideFlags: 0
@@ -7886,6 +7891,11 @@ Transform:
 Transform:
   m_CorrespondingSourceObject: {fileID: 6791755989358902170, guid: 641d1865cb9176b409c2d0814e5f7ad5, type: 3}
   m_PrefabInstance: {fileID: 277739931}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &403118714 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2702156732593795561, guid: b3d9a258bbb583642a9b6991e8369c2d, type: 3}
+  m_PrefabInstance: {fileID: 135108598}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &403380438
 PrefabInstance:
@@ -19770,11 +19780,19 @@ MonoBehaviour:
   cutsceneDurationTime: 36
   currentTriggerCount: 0
   objectsToEnableBefore: []
-  objectsToDisableBefore: []
-  objectsToEnableAfter: []
+  objectsToDisableBefore:
+  - {fileID: 403118714}
+  objectsToEnableAfter:
+  - {fileID: 403118714}
   objectsToDisableAfter:
   - {fileID: 1580799522}
   cutsceneAnimator: {fileID: 1580799524}
+  onCutsceneStart:
+    m_PersistentCalls:
+      m_Calls: []
+  onCutsceneEnd:
+    m_PersistentCalls:
+      m_Calls: []
   movement: {fileID: 370965973}
 --- !u!65 &1005859886
 BoxCollider:
@@ -34429,11 +34447,21 @@ MonoBehaviour:
   cutsceneDurationTime: 17.33
   currentTriggerCount: 0
   objectsToEnableBefore: []
-  objectsToDisableBefore: []
+  objectsToDisableBefore:
+  - {fileID: 135108600}
+  - {fileID: 403118714}
   objectsToEnableAfter:
   - {fileID: 601575459}
+  - {fileID: 135108600}
+  - {fileID: 403118714}
   objectsToDisableAfter: []
   cutsceneAnimator: {fileID: 897030737}
+  onCutsceneStart:
+    m_PersistentCalls:
+      m_Calls: []
+  onCutsceneEnd:
+    m_PersistentCalls:
+      m_Calls: []
   movement: {fileID: 370965973}
 --- !u!65 &1409152126
 BoxCollider:

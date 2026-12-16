@@ -88,7 +88,7 @@ public class GameEndManager : MonoBehaviour
     public void PlayAgain()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("StartingScene");
+        SceneManager.LoadScene("MainScene");
     }
 
     // returns the player to the main menu
