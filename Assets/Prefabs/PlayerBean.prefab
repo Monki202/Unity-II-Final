@@ -505,6 +505,7 @@ MonoBehaviour:
   healthBar: {fileID: 6813296726651750067}
   playerHealth: 100
   currentHealth: 0
+  gameEndManager: {fileID: 0}
 --- !u!1 &3425154626488850206
 GameObject:
   m_ObjectHideFlags: 0
@@ -933,7 +934,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.763
+  m_Volume: 0.394
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -1033,7 +1034,6 @@ GameObject:
   - component: {fileID: 5283789366514686597}
   - component: {fileID: 6801501971550779008}
   - component: {fileID: 8596105273433236799}
-  - component: {fileID: 1926346838047864695}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1317,31 +1317,6 @@ MonoBehaviour:
   doorAnimator: {fileID: 0}
   keypadUI: {fileID: 0}
   interactionPrompt: {fileID: 0}
---- !u!114 &1926346838047864695
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9016973641603022855}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 162af064d955e6e4593411320457dfe4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WeaponScript
-  weaponDamage: 10
-  attackCooldown: 0.6
-  muzzleFlash: {fileID: 0}
-  swingAngle: 100
-  swingSpeed: 600
-  returnSpeed: 400
-  mopHead: {fileID: 0}
-  hitRadius: 0.4
-  hitLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  showDebugMessages: 1
-  attackSound: {fileID: 0}
 --- !u!1001 &6399885999610066382
 PrefabInstance:
   m_ObjectHideFlags: 0

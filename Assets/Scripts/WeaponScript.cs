@@ -32,6 +32,8 @@ public class WeaponScript : MonoBehaviour
     private float nextAttack = 0f;
     private bool isAttacking = false;
 
+    public bool usable = true;
+
     // keeps track of what we hit during each swing
     private HashSet<EnemyHealth> enemiesHit = new();
     private HashSet<ClickableObject> objectsHit = new();
@@ -53,17 +55,20 @@ public class WeaponScript : MonoBehaviour
 
     public void FireShot(InputAction.CallbackContext ctx)
     {
-        // checks if the player pressed the attack button
-        if (!ctx.performed)
-            return;
+        if(usable == true)
+        {
+            // checks if the player pressed the attack button
+            if (!ctx.performed)
+                return;
 
-        // prevents the player from attacking too quickly
-        if (Time.time < nextAttack || isAttacking)
-            return;
+            // prevents the player from attacking too quickly
+            if (Time.time < nextAttack || isAttacking)
+                return;
 
-        nextAttack = Time.time + attackCooldown;
+            nextAttack = Time.time + attackCooldown;
 
-        StartCoroutine(SwingAttack());
+            StartCoroutine(SwingAttack());
+        }
     }
 
     private void Attack(Vector3 previousPosition)
@@ -200,5 +205,15 @@ public class WeaponScript : MonoBehaviour
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(mopHead.position, hitRadius);
         }
+    }
+
+    public void DisableMop()
+    {
+        usable = false;
+    }
+
+    public void EnableMop()
+    {
+        usable = true;
     }
 }
